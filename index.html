@@ -155,7 +155,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const btn=document.getElementById('mk-submit'),msg=document.getElementById('mk-form-message');
   btn.disabled=true;btn.textContent='Sending order details…';msg.textContent='';
   try{
-   const response=await fetch('https://formsubmit.co/ajax/kissmatyas999@gmail.com',{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
+   const response=await fetch('https://formsubmit.co/ajax/orders.mkmods@gmail.com',{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
    const result=await response.json();
    if(!response.ok||result.success===false)throw new Error(result.message||'Could not send the order details.');
    const product=document.getElementById('mk-product-field').value;
