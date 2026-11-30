@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080808"><meta name="description" content="MK Mods A1 Custom Plate — white vented front number plate with MK Mods branding."><title>MK Mods A1 Custom Plate | MK Mods</title>
+<style>
+:root{--bg:#080808;--panel:#111;--white:#f5f5f5;--muted:#a6a6a6;--line:#292929;--max:1100px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.back{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#bbb;border:1px solid #444;padding:12px 15px}.back:hover{border-color:#fff;color:#fff}main{padding:64px 0 90px}.crumb{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:28px}.product-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.visual{background:radial-gradient(circle,#292929,#111);border:1px solid #303030;min-height:480px;display:flex;align-items:center;justify-content:center;padding:35px}.visual img{width:100%;max-height:430px;object-fit:contain;filter:drop-shadow(0 18px 22px #0008)}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#999}h1{font-size:clamp(38px,5vw,62px);line-height:.95;letter-spacing:-2px;text-transform:uppercase;margin:15px 0}.price{font-size:27px;font-weight:800;margin:22px 0}.description{font-size:14px;color:#aaa;line-height:1.8;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}.detail-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#888;margin:24px 0 8px}.fitment{font-size:13px;color:#bbb;line-height:1.7}.buy{display:block;width:100%;margin-top:28px;background:#f4f4f4;color:#080808;border:1px solid #f4f4f4;padding:16px;text-align:center;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer}.buy:hover{background:transparent;color:#fff}.small{font-size:11px;color:#777;line-height:1.6;margin-top:14px}footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:10px;letter-spacing:1px;text-transform:uppercase}@media(max-width:760px){main{padding:35px 0 65px}.product-layout{grid-template-columns:1fr;gap:28px}.visual{min-height:300px;padding:22px}.visual img{max-height:300px}h1{font-size:42px}}
+</style>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">MK MODS</a><a class="back" href="index.html#plates">← Back to plates</a></div></header>
+<main class="wrap"><div class="crumb">MK Mods / Plates / Product details</div><div class="product-layout">
+<div class="visual"><img src="mk-mods-a1-plate.png" alt="MK Mods A1 white custom vented front plate"></div>
+<div class="info"><div class="eyebrow">Vented front number plate</div><h1>MK Mods A1 Custom Plate</h1><div class="price">€24.99</div><p class="description">White finish with a bold black MK Mods centre logo, TG and Prickly graphics, twin mesh-style vents and black glitter-effect detailing.</p><div class="detail-label">Fitment</div><p class="fitment">Compatibility can vary by bike model and year. Please contact MK Mods to confirm fitment for your bike before ordering.</p><button class="buy" type="button" onclick="openCheckout('MK Mods A1 Custom Plate')">Order now — €24.99</button><p class="small">Shipping costs and availability may need confirmation. Your order is not confirmed until payment is completed and accepted.</p></div>
+</div></main><footer><div class="wrap">© <span id="year"></span> MK Mods · Built for the electric ride.</div></footer>
+<style>
+#mk-checkout-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#mk-checkout{background:#111;color:#f5f5f5;border:1px solid #444;border-radius:14px;padding:24px;width:min(100%,560px);max-height:92vh;overflow:auto;position:relative;font-family:inherit}
+#mk-checkout h2{margin:0 36px 8px 0;font-size:25px}#mk-checkout p{color:#aaa;font-size:13px;line-height:1.5}
+#mk-checkout label{display:block;font-size:12px;color:#ddd;margin:13px 0 6px}
+#mk-checkout input,#mk-checkout textarea{width:100%;background:#080808;color:#fff;border:1px solid #444;border-radius:6px;padding:12px;font:inherit;font-size:14px}
+#mk-checkout textarea{min-height:76px;resize:vertical}#mk-checkout .mk-close{position:absolute;right:16px;top:12px;background:none;border:0;color:#fff;font-size:27px;cursor:pointer}
+#mk-checkout .mk-submit{width:100%;margin-top:18px;background:#f4f4f4;color:#080808;border:0;border-radius:6px;padding:14px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+#mk-checkout .mk-submit:disabled{opacity:.55;cursor:wait}#mk-checkout .mk-small{font-size:11px;color:#999}
+</style>
+<div id="mk-checkout-overlay" role="dialog" aria-modal="true" aria-labelledby="mk-checkout-title">
+ <div id="mk-checkout">
+  <button class="mk-close" type="button" aria-label="Close checkout" onclick="closeCheckout()">&times;</button>
+  <h2 id="mk-checkout-title">Your order</h2>
+  <p id="mk-checkout-product"></p>
+  <form id="mk-order-form">
+   <input type="hidden" name="Product" id="mk-product-field">
+   <input type="hidden" name="Price" value="EUR 24.99">
+   <input type="hidden" name="Order status" value="Payment pending — customer will be redirected to PayPal">
+   <label for="mk-name">Full name *</label><input id="mk-name" name="Full name" autocomplete="name" required>
+   <label for="mk-email">Email address *</label><input id="mk-email" name="Customer email" type="email" autocomplete="email" required>
+   <label for="mk-address">Street and house number *</label><input id="mk-address" name="Street address" autocomplete="street-address" required>
+   <label for="mk-city">City *</label><input id="mk-city" name="City" autocomplete="address-level2" required>
+   <label for="mk-postcode">Postal code *</label><input id="mk-postcode" name="Postal code" autocomplete="postal-code" required>
+   <label for="mk-country">Country *</label><input id="mk-country" name="Country" autocomplete="country-name" required>
+   <label for="mk-notes">Order notes (optional)</label><textarea id="mk-notes" name="Order notes"></textarea>
+   <p class="mk-small">Your order details will be emailed to MK Mods. Shipping costs and availability may need confirmation. Your order is not confirmed until payment is completed and accepted.</p>
+   <button class="mk-submit" id="mk-submit" type="submit">Send order details &amp; continue to PayPal</button>
+   <p id="mk-form-message" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</div>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+ const overlay=document.getElementById('mk-checkout-overlay');
+ window.openCheckout=function(product){
+  document.getElementById('mk-checkout-product').textContent=product+' — €24.99 (shipping to be confirmed)';
+  document.getElementById('mk-product-field').value=product;
+  document.getElementById('mk-form-message').textContent='';
+  overlay.style.display='flex';document.body.style.overflow='hidden';
+ };
+ window.closeCheckout=function(){overlay.style.display='none';document.body.style.overflow='';};
+ overlay.addEventListener('click',e=>{if(e.target===overlay)window.closeCheckout();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.style.display==='flex')window.closeCheckout();});
+ document.getElementById('mk-order-form').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('mk-submit'),msg=document.getElementById('mk-form-message');
+  btn.disabled=true;btn.textContent='Sending order details…';msg.textContent='';
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/kissmatyas999@gmail.com',{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
+   const result=await response.json();
+   if(!response.ok||result.success===false)throw new Error(result.message||'Could not send the order details.');
+   const product=document.getElementById('mk-product-field').value;
+   msg.textContent='Details sent. Opening PayPal…';
+   window.location.href='https://paypal.me/Mkiss356/24.99EUR';
+  }catch(err){msg.textContent='Could not send your order details. Please try again or contact MK Mods. '+err.message;btn.disabled=false;btn.textContent='Send order details & continue to PayPal';}
+ });
+})();
+</script>
+</body></html>
