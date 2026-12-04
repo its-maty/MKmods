@@ -58,6 +58,30 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
 .hero-content{animation:mk-rise-in .7s ease both}
 @keyframes mk-rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Build Your Bike interactive selector */
+.build-section{background:#090909;border-top:1px solid #252525;border-bottom:1px solid #252525}
+.build-intro{max-width:620px;color:#aaa;line-height:1.7;font-size:14px}
+.build-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 22px}
+.build-tab{background:#111;border:1px solid #333;color:#ddd;padding:12px 10px;cursor:pointer;text-align:left;transition:.25s}
+.build-tab:hover,.build-tab[aria-pressed="true"]{border-color:#eee;background:#1a1a1a;box-shadow:0 0 0 1px #ffffff18}
+.build-tab strong{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:8px}
+.build-tab small{color:#888;font-size:10px}
+.build-tab-icon{height:42px;display:flex;align-items:center;color:#aaa}
+.build-tab-icon svg{width:78px;height:40px}
+.build-stage{position:relative;min-height:380px;background:radial-gradient(ellipse at 50% 50%,#242424 0%,#111 48%,#0b0b0b 78%);border:1px solid #292929;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:35px 20px}
+.build-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#ffffff0b 97%),linear-gradient(90deg,transparent 96%,#ffffff0b 97%);background-size:34px 34px;opacity:.22;pointer-events:none}
+.build-bike-art{width:min(720px,88%);position:relative;z-index:1;filter:drop-shadow(0 20px 24px #000b)}
+.build-bike-art svg{width:100%;height:auto;display:block}
+.build-label{position:absolute;left:22px;top:20px;color:#888;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.build-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.build-part{min-height:90px;padding:15px;background:#111;border:1px solid #303030;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:default}
+.build-part:hover{transform:translateY(-4px) scale(1.015);border-color:#eee;box-shadow:0 0 0 1px #ffffff20,0 12px 28px #0008}
+.build-part span{font-size:9px;color:#888;letter-spacing:1.5px;text-transform:uppercase}
+.build-part strong{font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.build-footnote{font-size:11px;color:#777;margin-top:14px;line-height:1.6}
+@media(max-width:700px){.build-tabs{grid-template-columns:repeat(2,1fr)}.build-parts{grid-template-columns:repeat(2,1fr)}.build-stage{min-height:240px;padding:45px 12px}.build-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.build-tab,.build-part{transition:none}}
 </style>
 </head>
 <body>
@@ -75,6 +99,49 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
 <div class="hero-actions"><a class="btn" href="#categories">Explore the range ↗</a><a class="btn outline" href="#contact">Get in touch</a></div>
 </div></div></section>
 <div class="strip"><div class="wrap"><span>All e-moto platforms</span><span>Mods · Decals · Accessories</span><span>Make it yours</span></div></div>
+
+<section class="build-section" id="build-your-bike">
+ <div class="wrap">
+  <div class="section-top"><div><div class="kicker">Your build / your setup</div><h2>Build your bike</h2></div><p class="build-intro">Choose your e-moto and explore the parts we're building the MK Mods range around. Select a bike to switch the fitment view.</p></div>
+  <div class="build-tabs" role="group" aria-label="Choose your bike">
+   <button class="build-tab" type="button" data-bike="Sur-Ron Light Bee X" aria-pressed="true"><span class="build-tab-icon" aria-hidden="true"><svg viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="23" cy="34" r="11"/><circle cx="78" cy="34" r="11"/><path d="M23 34 39 15 57 34H23L47 34 61 14 78 34M39 15h17l8-5M55 15l-7-7M61 14h10"/></svg></span><strong>Light Bee X</strong><small>Sur-Ron</small></button>
+   <button class="build-tab" type="button" data-bike="Sur-Ron Ultra Bee" aria-pressed="false"><span class="build-tab-icon" aria-hidden="true"><svg viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="34" r="11"/><circle cx="80" cy="34" r="11"/><path d="M20 34 37 13 59 34H20L48 34 64 12 80 34M37 13h22l9-4M57 14l-7-7M64 12h10"/></svg></span><strong>Ultra Bee</strong><small>Sur-Ron</small></button>
+   <button class="build-tab" type="button" data-bike="Talaria MX3 / MX4" aria-pressed="false"><span class="build-tab-icon" aria-hidden="true"><svg viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="21" cy="34" r="11"/><circle cx="79" cy="34" r="11"/><path d="M21 34 37 14 58 34H21L47 34 63 13 79 34M37 14h20l10-5M57 14l-7-7M63 13h10"/></svg></span><strong>MX3 / MX4</strong><small>Talaria</small></button>
+   <button class="build-tab" type="button" data-bike="Yozma IN10" aria-pressed="false"><span class="build-tab-icon" aria-hidden="true"><svg viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="34" r="11"/><circle cx="79" cy="34" r="11"/><path d="M22 34 38 14 59 34H22L48 34 64 14 79 34M38 14h20l8-6M58 14l-8-7M64 14h10"/></svg></span><strong>IN10</strong><small>Yozma</small></button>
+  </div>
+  <div class="build-stage">
+   <div class="build-label">Selected platform / <span id="build-selected-name">Sur-Ron Light Bee X</span></div>
+   <div class="build-bike-art" role="img" aria-label="Stylised electric dirt bike illustration">
+    <svg viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke="#d8d8d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="150" cy="220" r="67" stroke="#777" stroke-width="8"/><circle cx="610" cy="220" r="67" stroke="#777" stroke-width="8"/>
+      <circle cx="150" cy="220" r="48" stroke="#444" stroke-width="2"/><circle cx="610" cy="220" r="48" stroke="#444" stroke-width="2"/>
+      <path d="M150 220 278 91 405 220H150L355 220 470 85 610 220"/>
+      <path d="m278 91 114-8 78 2 45 12-29 34-81 5-78-45Z" fill="#222"/>
+      <path d="m330 130 87 90-62 0-48-76Z" fill="#3a3a3a"/>
+      <path d="m392 83 64-26 80 4 25 12-48 12-76-2Z" fill="#aaa" stroke="#aaa"/>
+      <path d="m470 85 24-48 23-5 8 8-15 51M517 32l28-9 13 5M538 23l25-5"/>
+      <path d="m278 91-25-38-42-9-24 8M194 52l-20-15M355 220l-9-82 31-12"/>
+      <path d="m405 220 13-84 51-51M470 85l-11 60M459 145l-42 75"/>
+      <path d="M300 75h-74l-18 10M300 75l21-15h54"/>
+      <path d="m354 220-31 31M417 220l30 31" stroke="#888" stroke-width="8"/>
+     </g>
+     <path d="M276 91 392 83 470 85 459 145 405 220 278 91Z" fill="#f5f5f5" opacity=".08"/>
+     <path d="m330 130 87 90-62 0-48-76Z" fill="#f5f5f5" opacity=".08"/>
+     <g fill="#f5f5f5"><circle cx="278" cy="91" r="5"/><circle cx="405" cy="220" r="5"/><circle cx="470" cy="85" r="5"/></g>
+    </svg>
+   </div>
+  </div>
+  <div class="build-parts" aria-label="Parts categories">
+   <div class="build-part" tabindex="0"><span>01 / Fasteners</span><strong>Titanium bolt kits</strong></div>
+   <div class="build-part" tabindex="0"><span>02 / Controls</span><strong>CNC parts</strong></div>
+   <div class="build-part" tabindex="0"><span>03 / Bodywork</span><strong>Plates &amp; guards</strong></div>
+   <div class="build-part" tabindex="0"><span>04 / Style</span><strong>Graphics &amp; lights</strong></div>
+  </div>
+  <p class="build-footnote">Interactive product images and exact part placements will be added as the bike-specific product photos are ready. The Stark Varg is intentionally excluded from this selector.</p>
+ </div>
+</section>
+
 <section id="categories"><div class="wrap">
 <div class="section-top"><div><div class="kicker">Find your upgrade</div><h2>Shop categories</h2></div><p>From performance-focused upgrades to fresh graphics and everyday essentials, explore the kind of gear your build needs.</p></div>
 <div class="grid">
@@ -218,6 +285,18 @@ document.getElementById('year').textContent=new Date().getFullYear();
    window.location.href='https://paypal.me/Mkiss356/24.99EUR';
   }catch(err){msg.textContent='Could not send your order details. Please try again or contact MK Mods. '+err.message;btn.disabled=false;btn.textContent='Send order details & continue to PayPal';}
  });
+})();
+</script>
+
+
+<script>
+(function(){
+ const tabs=[...document.querySelectorAll('.build-tab')];
+ const name=document.getElementById('build-selected-name');
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===tab)));
+  name.textContent=tab.dataset.bike;
+ }));
 })();
 </script>
 
