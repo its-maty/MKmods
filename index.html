@@ -30,7 +30,9 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
 
 .products{background:#101010;border-top:1px solid var(--line)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.product-card{background:#171717;border:1px solid #303030;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,transform .2s}.product-card[role="link"]:hover{border-color:#888;transform:translateY(-3px)}.product-card:focus-visible{outline:2px solid #f4f4f4;outline-offset:3px}
+.product-card{background:#171717;border:1px solid #303030;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;position:relative;transition:border-color .25s,transform .25s,box-shadow .25s;transform-origin:center}
+.product-card[role="link"]:hover{border-color:#ffffff88;transform:translateY(-4px) scale(1.025);box-shadow:0 0 0 1px #ffffff20,0 12px 28px #0009;z-index:2}
+.product-card:focus-visible{outline:1px solid #ffffffaa;outline-offset:3px;box-shadow:0 0 0 3px #ffffff12}
 .product-image{height:230px;background:radial-gradient(circle,#292929,#111);display:flex;align-items:center;justify-content:center;padding:18px}
 .product-image img{width:100%;height:100%;object-fit:contain}
 .product-info{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -70,11 +72,12 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
 .build-stage{position:relative;height:410px;background:radial-gradient(ellipse at 50% 50%,#242424 0%,#111 48%,#0b0b0b 78%);border:1px solid #292929;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px 24px 24px}
 .build-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#ffffff0b 97%),linear-gradient(90deg,transparent 96%,#ffffff0b 97%);background-size:34px 34px;opacity:.22;pointer-events:none}
 .build-bike-art{width:min(780px,94%);height:100%;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
-.build-bike-art img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 20px 24px #000b)}
+.build-bike-art img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 20px 24px #000b);transform:scale(1);transform-origin:center}
+.build-bike-art img[data-bike-size="normalized"]{width:100%;height:100%;object-fit:contain}
 .build-label{position:absolute;left:22px;top:20px;color:#888;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 .build-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 .build-part{min-height:90px;padding:15px;background:#111;border:1px solid #303030;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:default}
-.build-part:hover{transform:translateY(-4px) scale(1.015);border-color:#eee;box-shadow:0 0 0 1px #ffffff20,0 12px 28px #0008}
+.build-part:hover{transform:translateY(-4px) scale(1.035);border-color:#ffffff99;box-shadow:0 0 0 1px #ffffff20,0 12px 28px #0008}
 .build-part span{font-size:9px;color:#888;letter-spacing:1.5px;text-transform:uppercase}
 .build-part strong{font-size:13px;text-transform:uppercase;letter-spacing:.4px}
 .build-footnote{font-size:11px;color:#777;margin-top:14px;line-height:1.6}
