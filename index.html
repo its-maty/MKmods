@@ -112,18 +112,18 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
   <div class="build-tabs" role="group" aria-label="Choose your bike">
    <button class="build-tab" type="button" data-bike="Sur-Ron Light Bee X" data-image="https://i.postimg.cc/MKx7p10k/Surron-LBX-NA-10kw-White-2.png" aria-pressed="true"><strong>Light Bee X</strong><small>Sur-Ron</small></button>
    <button class="build-tab" type="button" data-bike="Sur-Ron Ultra Bee" data-image="https://i.postimg.cc/y880FBrT/ULTRA-BEE-T.png" aria-pressed="false"><strong>Ultra Bee</strong><small>Sur-Ron</small></button>
-   <button class="build-tab" type="button" data-bike="Talaria MX3" data-image="https://i.postimg.cc/XvZFzLWy/Electric-Dirt-Bike-Talaria-Sting-Black-Talaria-Factory-Fork-5-1800x1800.webp" aria-pressed="false"><strong>MX3</strong><small>Talaria Sting</small></button>
-   <button class="build-tab" type="button" data-bike="Talaria MX4" data-image="https://i.postimg.cc/hjTmSGfK/sting-4.webp" aria-pressed="false"><strong>MX4</strong><small>Talaria Sting</small></button>
-   <button class="build-tab" type="button" data-bike="Yozma IN10" data-image="https://i.postimg.cc/k5xMGRvC/Snimka-obrazovky-2026-12-04-154414.png" aria-pressed="false"><strong>IN10</strong><small>Yozma</small></button>
+   <button class="build-tab" type="button" data-bike="Talaria MX3" data-image="https://i.postimg.cc/brbdxVQd/talaria-sting-no-bg.png" aria-pressed="false"><strong>MX3</strong><small>Talaria Sting</small></button>
+   <button class="build-tab" type="button" data-bike="Talaria MX4" data-image="https://i.postimg.cc/nc4CM5FR/talaria-sting-2-no-bg.png" aria-pressed="false"><strong>MX4</strong><small>Talaria Sting</small></button>
+   <button class="build-tab" type="button" data-bike="Yozma IN10" data-image="https://i.postimg.cc/Hxrrxknr/yozma-no-bg.png" aria-pressed="false"><strong>IN10</strong><small>Yozma</small></button>
   </div>
   <div class="build-stage">
    <div class="build-label">Selected platform / <span id="build-selected-name">Sur-Ron Light Bee X</span></div>
    <div class="build-bike-art">
     <img id="build-bike-image" src="https://i.postimg.cc/MKx7p10k/Surron-LBX-NA-10kw-White-2.png" alt="Sur-Ron Light Bee X" />
-    <a class="part-dot" href="full-titanium-bolt-kit.html" style="left:52%;top:48%" data-label="Titanium bolt kits" aria-label="Explore titanium bolt kits" title="Titanium bolt kits"></a>
-    <a class="part-dot" href="cnc-foot-pegs.html" style="left:55%;top:73%" data-label="CNC foot pegs" aria-label="Explore CNC foot pegs" title="CNC foot pegs"></a>
-    <a class="part-dot" href="#plates" style="left:29%;top:39%" data-label="Front plates" aria-label="Explore front plates" title="Front plates"></a>
-    <a class="part-dot" href="#graphics" style="left:79%;top:36%" data-label="Graphics &amp; style" aria-label="Explore graphics and style" title="Graphics and style"></a>
+    <a class="part-dot" data-part="bolts" href="full-titanium-bolt-kit.html" style="left:52%;top:48%" data-label="Titanium bolt kits" aria-label="Explore titanium bolt kits" title="Titanium bolt kits"></a>
+    <a class="part-dot" data-part="pegs" href="cnc-foot-pegs.html" style="left:55%;top:73%" data-label="CNC foot pegs" aria-label="Explore CNC foot pegs" title="CNC foot pegs"></a>
+    <a class="part-dot" data-part="plate" href="#plates" style="left:29%;top:39%" data-label="Front plates" aria-label="Explore front plates" title="Front plates"></a>
+    <a class="part-dot" data-part="graphics" href="#graphics" style="left:79%;top:36%" data-label="Graphics &amp; style" aria-label="Explore graphics and style" title="Graphics and style"></a>
    </div>
   </div>
   <div class="build-parts" aria-label="Parts categories">
@@ -288,12 +288,30 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const tabs=[...document.querySelectorAll('.build-tab')];
  const name=document.getElementById('build-selected-name');
  const image=document.getElementById('build-bike-image');
+ const dots=[...document.querySelectorAll('.build-bike-art .part-dot')];
+ // Hotspots are positioned per platform, relative to the transparent bike image.
+ const hotspotPositions={
+  'Sur-Ron Light Bee X':{bolts:[52,48],pegs:[55,73],plate:[29,39],graphics:[79,36]},
+  'Sur-Ron Ultra Bee':{bolts:[51,49],pegs:[53,75],plate:[28,39],graphics:[78,36]},
+  'Talaria MX3':{bolts:[51,49],pegs:[54,74],plate:[28,38],graphics:[77,35]},
+  'Talaria MX4':{bolts:[51,49],pegs:[54,74],plate:[28,38],graphics:[77,35]},
+  'Yozma IN10':{bolts:[51,48],pegs:[54,73],plate:[29,38],graphics:[78,35]}
+ };
+ function setHotspots(bike){
+  const positions=hotspotPositions[bike]||hotspotPositions['Sur-Ron Light Bee X'];
+  dots.forEach(dot=>{
+   const point=positions[dot.dataset.part];
+   if(point){dot.style.left=point[0]+'%';dot.style.top=point[1]+'%';}
+  });
+ }
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
   tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===tab)));
   name.textContent=tab.dataset.bike;
   image.src=tab.dataset.image;
   image.alt=tab.dataset.bike;
+  setHotspots(tab.dataset.bike);
  }));
+ setHotspots('Sur-Ron Light Bee X');
 })();
 </script>
 
