@@ -301,7 +301,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const positions=hotspotPositions[bike]||hotspotPositions['Sur-Ron Light Bee X'];
   dots.forEach(dot=>{
    const point=positions[dot.dataset.part];
-   if(point){const flipped=bike==='Talaria MX3'||bike==='Sur-Ron Ultra Bee';dot.style.left=(flipped?100-point[0]:point[0])+'%';dot.style.top=point[1]+'%';}
+   if(point){const flipped=bike==='Sur-Ron Light Bee X'||bike==='Sur-Ron Ultra Bee';dot.style.left=(flipped?100-point[0]:point[0])+'%';dot.style.top=point[1]+'%';}
   });
  }
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
@@ -309,7 +309,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   name.textContent=tab.dataset.bike;
   image.src=tab.dataset.image;
   image.alt=tab.dataset.bike;
-  image.style.transform=(tab.dataset.bike==='Talaria MX3'||tab.dataset.bike==='Sur-Ron Ultra Bee')?'scaleX(-1)':'none';
+  image.style.transform=(tab.dataset.bike==='Sur-Ron Light Bee X'||tab.dataset.bike==='Sur-Ron Ultra Bee')?'scaleX(-1)':'none';
   setHotspots(tab.dataset.bike);
  }));
  setHotspots('Sur-Ron Light Bee X');
