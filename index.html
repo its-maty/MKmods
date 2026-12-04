@@ -105,16 +105,16 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
  <div class="wrap">
   <div class="section-top"><div><div class="kicker">Your build / your setup</div><h2>Build your bike</h2></div><p class="build-intro">Choose your e-moto and explore the parts we're building the MK Mods range around. Select a bike to switch the fitment view.</p></div>
   <div class="build-tabs" role="group" aria-label="Choose your bike">
-   <button class="build-tab" type="button" data-bike="Sur-Ron Light Bee X" data-image="https://i.postimg.cc/MKx7p10k/Surron-LBX-NA-10kw-White-2.png" aria-pressed="true"><strong>Light Bee X</strong><small>Sur-Ron</small></button>
+   <button class="build-tab" type="button" data-bike="Sur-Ron Light Bee X" data-image="https://i.postimg.cc/SxXQCvky/surron-lbx-flipped.png" aria-pressed="true"><strong>Light Bee X</strong><small>Sur-Ron</small></button>
    <button class="build-tab" type="button" data-bike="Sur-Ron Ultra Bee" data-image="https://i.postimg.cc/y880FBrT/ULTRA-BEE-T.png" aria-pressed="false"><strong>Ultra Bee</strong><small>Sur-Ron</small></button>
-   <button class="build-tab" type="button" data-bike="Talaria MX3" data-image="https://i.postimg.cc/brbdxVQd/talaria-sting-no-bg.png" aria-pressed="false"><strong>MX3</strong><small>Talaria Sting</small></button>
+   <button class="build-tab" type="button" data-bike="Talaria MX3" data-image="https://i.postimg.cc/c4k4KSq7/talaria-sting-flipped.png" aria-pressed="false"><strong>MX3</strong><small>Talaria Sting</small></button>
    <button class="build-tab" type="button" data-bike="Talaria MX4" data-image="https://i.postimg.cc/nc4CM5FR/talaria-sting-2-no-bg.png" aria-pressed="false"><strong>MX4</strong><small>Talaria Sting</small></button>
    <button class="build-tab" type="button" data-bike="Yozma IN10" data-image="https://i.postimg.cc/Hxrrxknr/yozma-no-bg.png" aria-pressed="false"><strong>IN10</strong><small>Yozma</small></button>
   </div>
   <div class="build-stage">
    <div class="build-label">Selected platform / <span id="build-selected-name">Sur-Ron Light Bee X</span></div>
    <div class="build-bike-art">
-    <img id="build-bike-image" src="https://i.postimg.cc/MKx7p10k/Surron-LBX-NA-10kw-White-2.png" alt="Sur-Ron Light Bee X" />
+    <img id="build-bike-image" src="https://i.postimg.cc/SxXQCvky/surron-lbx-flipped.png" alt="Sur-Ron Light Bee X" />
    </div>
   </div>
   <div class="build-parts" aria-label="Parts categories">
@@ -284,7 +284,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   name.textContent=tab.dataset.bike;
   image.src=tab.dataset.image;
   image.alt=tab.dataset.bike;
-  const facesLeft=tab.dataset.bike==='Sur-Ron Light Bee X'||tab.dataset.bike==='Sur-Ron Ultra Bee';
+  const facesLeft=tab.dataset.bike==='Sur-Ron Ultra Bee';
   image.style.transform=facesLeft?'scaleX(-1)':'none';
  }
  tabs.forEach(tab=>tab.addEventListener('click',()=>updateBike(tab)));
