@@ -72,7 +72,7 @@ footer{padding:28px 0;color:#777;font-size:11px;letter-spacing:1px;text-transfor
 .build-stage{position:relative;height:410px;background:radial-gradient(ellipse at 50% 50%,#242424 0%,#111 48%,#0b0b0b 78%);border:1px solid #292929;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:48px 24px 24px}
 .build-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#ffffff0b 97%),linear-gradient(90deg,transparent 96%,#ffffff0b 97%);background-size:34px 34px;opacity:.22;pointer-events:none}
 .build-bike-art{width:min(780px,94%);height:100%;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
-.build-bike-art img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 20px 24px #000b);transform:scaleX(-1);transform-origin:center}
+.build-bike-art img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:drop-shadow(0 20px 24px #000b);transform:none;transform-origin:center}
 .build-bike-art img[data-bike-size="normalized"]{width:100%;height:100%;object-fit:contain}
 .build-bike-art .part-dot{position:absolute;z-index:3;width:13px;height:13px;padding:0;border:2px solid #fff;border-radius:50%;background:#fff5;box-shadow:0 0 0 5px #ffffff20,0 0 14px #fff8;cursor:pointer;transform:translate(-50%,-50%);transition:transform .2s,background .2s,box-shadow .2s}
 .build-bike-art .part-dot:hover,.build-bike-art .part-dot:focus-visible{background:#fff;transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 0 7px #ffffff25,0 0 20px #fff}
@@ -301,7 +301,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const positions=hotspotPositions[bike]||hotspotPositions['Sur-Ron Light Bee X'];
   dots.forEach(dot=>{
    const point=positions[dot.dataset.part];
-   if(point){dot.style.left=(100-point[0])+'%';dot.style.top=point[1]+'%';}
+   if(point){const flipped=bike==='Talaria MX3'||bike==='Sur-Ron Ultra Bee';dot.style.left=(flipped?100-point[0]:point[0])+'%';dot.style.top=point[1]+'%';}
   });
  }
  tabs.forEach(tab=>tab.addEventListener('click',()=>{
@@ -309,6 +309,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   name.textContent=tab.dataset.bike;
   image.src=tab.dataset.image;
   image.alt=tab.dataset.bike;
+  image.style.transform=(tab.dataset.bike==='Talaria MX3'||tab.dataset.bike==='Sur-Ron Ultra Bee')?'scaleX(-1)':'none';
   setHotspots(tab.dataset.bike);
  }));
  setHotspots('Sur-Ron Light Bee X');
