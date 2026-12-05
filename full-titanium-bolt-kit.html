@@ -19,14 +19,14 @@
 <header><div class="wrap nav"><a class="brand" href="index.html">MK MODS</a><a class="back" href="index.html#plates">← Back to accessories</a></div></header>
 <main class="wrap"><div class="crumb">MK Mods / Accessories / Product details</div><div class="product-layout">
 <div class="visual" style="min-height:480px"><img src="https://i.postimg.cc/nLNJ0ZKL/bg-removed.png" alt="Full titanium bolt kit"></div>
-<div class="info"><div class="eyebrow">Titanium hardware</div><h1>Full Titanium Bolt Kit</h1><div class="price" id="kit-price">€180.00</div><p class="description">Wide Titanium hardware designed for e-moto custom builds. Choose Chrome or Black and select your bike model.</p>
+<div class="info"><div class="eyebrow">Titanium hardware</div><h1>Full Titanium Bolt Kit</h1><div class="price" id="kit-price">€180.99</div><p class="description">Wide Titanium hardware designed for e-moto custom builds. Choose Chrome or Black and select your bike model.</p>
 <div class="detail-label">Choose your bike</div><select class="choice" id="bike"><option value="Light Bee X">Sur-Ron Light Bee X (LBX)</option><option value="Light Bee 2">Sur-Ron Light Bee 2 (LB2)</option><option value="Ultra Bee">Sur-Ron Ultra Bee (UB)</option><option value="Yozma IN10">Yozma IN10</option><option value="Stark Varg">Stark Varg</option></select>
 <p class="small">Full kits only. Exact contents, material grade, price and fitment will be confirmed with the supplier before orders open.</p>
 <button class="buy" type="button" disabled style="opacity:.45;cursor:not-allowed">Coming soon</button></div>
 </div></main><footer><div class="wrap">© <span id="year"></span> MK Mods · Built for the electric ride.</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const kitPrices={"Light Bee X":"€180.00","Light Bee 2":"€190.00","Ultra Bee":"€200.00","Yozma IN10":"€120.00","Stark Varg":"€160.00"};
+const kitPrices={"Light Bee X":"€180.99","Light Bee 2":"€190.99","Ultra Bee":"€200.99","Yozma IN10":"€120.99","Stark Varg":"€160.99"};
 const bikeSelect=document.getElementById('bike');
 const kitPrice=document.getElementById('kit-price');
 bikeSelect.addEventListener('change',()=>{kitPrice.textContent=kitPrices[bikeSelect.value]||"Price on request";});
